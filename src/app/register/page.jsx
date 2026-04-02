@@ -18,9 +18,31 @@ const RegisterPage = () => {
       return
     }
 
-    if (!name || !email || password) {
+    if (!name || !email || !password) {
       setError("Pleale complete all input!!");
       return
+    }
+
+    try {
+      const res = await fetch('http://localhost:3000/api/register', {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          name, email, password
+        })
+      })
+      if (res.ok) {
+        const fore = e.target;
+        setError("");
+        fore.reset();
+      }else{
+        console.log("use fales");
+        
+      }
+    } catch (error) {
+      console.log("erroe register");
     }
   }
   return (
@@ -35,10 +57,10 @@ const RegisterPage = () => {
                     {error}
                   </div>
                 )}
-                <input onChange={(e) => setName(e.target.value)} className='block bg-gray-400 my-2 p-2 rounded-md' type="text" name="" id="" placeholder='Enter your name'/>
-                <input onChange={(e) => setEmail(e.target.value)} className='block bg-gray-400 my-2 p-2 rounded-md' type="email" name="" id="" placeholder='Enter your email'/>
-                <input onChange={(e) => setPassword(e.target.value)} className='block bg-gray-400 my-2 p-2 rounded-md' type="password" name="" id="" placeholder='Enter you name'/>
-                <input onChange={(e) => setConfirmpassword(e.target.value)} className='block bg-gray-400 my-2 p-2 rounded-md' type="password" name="" id="" placeholder='Enter you name'/>
+                <input onChange={(e) => setName(e.target.value)} className='block bg-gray-400 my-2 p-2 rounded-md' type="text" placeholder='Enter your name'/>
+                <input onChange={(e) => setEmail(e.target.value)} className='block bg-gray-400 my-2 p-2 rounded-md' type="email"  placeholder='Enter your email'/>
+                <input onChange={(e) => setPassword(e.target.value)} className='block bg-gray-400 my-2 p-2 rounded-md' type="password"  placeholder='Enter you name'/>
+                <input onChange={(e) => setConfirmpassword(e.target.value)} className='block bg-gray-400 my-2 p-2 rounded-md' type="password"  placeholder='Enter you name'/>
                 <button type="submit" className='bg-green-500 p-2 rounded-md text-white'>Sige in</button>
             </form>
             <hr className='my-5'/>
